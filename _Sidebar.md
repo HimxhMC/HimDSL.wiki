@@ -78,11 +78,5 @@
 - [自定义占位符 / Custom Placeholders](Custom-Placeholders)
 - [嵌入式调用 / Embedding](Embedding)
 
-## 示例脚本 / Example Scripts
-- [递归示例 / Recursion Examples](Ex-Recursion)
-- [循环示例 / Loop Examples](Ex-Loops)
-- [GUI 商店 / GUI Shop](Ex-GUI-Shop)
-- [登录奖励 / Join Reward](Ex-Join-Reward)
-- [定时广播 / Timer Broadcast](Ex-Timer-Broadcast)
-- [状态机 / State Machine](Ex-State-Machine)
-- [综合小游戏 / Mini Game](Ex-Mini-Game)
+## 你真的需要 API 吗？/ Do you really need the API?
+- [你真的需要API吗/Do you really need API](Use-API-wisely)
