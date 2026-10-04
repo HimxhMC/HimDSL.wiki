@@ -134,9 +134,25 @@ The first argument of `compile` and `run` is a path. It must be **relative to `p
 
 The plugin will not execute files outside its directory. This is a safety boundary: even a slip of the finger cannot touch system files.
 
-权限方面，`/himdsl` 默认**没有声明权限节点**。也就是说，任何能使用服务器命令的玩家都能调用它。生产环境建议用权限管理插件（LuckPerms 等）把它限制给管理员。
+权限由插件的 plugin.yml 声明。三个节点默认授予 OP：
 
-Regarding permissions, `/himdsl` declares **no permission node** by default. Any player who can use server commands can invoke it. In production, use a permissions plugin (LuckPerms, etc.) to restrict it to admins.
+himdsl.use —— 允许 /himdsl compile
+
+himdsl.run —— 允许 /himdsl run
+
+himdsl.debug —— 允许 /himdsl debug ...
+
+没有对应权限的玩家无法执行相应子命令。需要精细控制时，通过权限管理插件（LuckPerms 等）按需授予。
+
+Permissions are declared in the plugin's plugin.yml. Three nodes default to OP:
+
+himdsl.use — allows /himdsl compile
+
+himdsl.run — allows /himdsl run
+
+himdsl.debug — allows /himdsl debug ...
+
+Players without the matching permission cannot run that subcommand. For finer control, grant them via a permissions plugin (LuckPerms, etc.).
 
 ---
 
