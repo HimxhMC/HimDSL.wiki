@@ -112,12 +112,14 @@ int main() {
 
 - **提示"文件不存在"**：检查路径是否相对于 `plugins/HimDSL/`，注意大小写。
 - **提示"文件路径必须在插件目录内"**：说明路径指向了插件目录之外，把脚本移回 `plugins/HimDSL/` 里。
-- **命令没反应**：确认执行者拥有 OP 权限，或没有被权限插件拦截。
+- **命令没反应：确认执行者拥有对应权限（himdsl.use / himdsl.run / himdsl.debug），或没有被权限插件拦截。
+
+
 - **控制台没有 "HimDSL enabled."**：jar 未加载。检查服务端版本、Java 版本是否匹配，查看 `logs/latest.log`。
 
 - **"File not found"**: check the path is relative to `plugins/HimDSL/`; mind case sensitivity.
 - **"Path must be inside the plugin directory"**: move the script back into `plugins/HimDSL/`.
-- **Command does nothing**: confirm the executor has OP, or isn't blocked by a permissions plugin.
+- **Command does nothing**: confirm the executor has the matching permission (himdsl.use / himdsl.run / himdsl.debug), or isn't blocked by a permissions plugin.
 - **No "HimDSL enabled." in console**: the jar did not load. Verify server and Java versions; check `logs/latest.log`.
 
 ---
