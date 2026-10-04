@@ -1,59 +1,92 @@
-# 🏠 [主页 Home](Home)
+# HimDSL 文档 / Documentation
 
-## 📘 第一章 基础入门 Basics
-- [1.1 从Hello,World开始 Start from "Hello,world!"](1.1-Start-from-Hello-World)
-- [1.2 插件命令 Plugin Commands](1.2-Plugin-Commands)
-- [1.3 调试模式 Debug Mode](1.3-Debug-Mode)
+## 入门 / Getting Started
+- [首页 / Home](Home)
+- [安装与快速开始 / Installation & Quick Start](Getting-Started)
+- [第一个脚本 / Your First Script](First-Script)
+- [命令速查 / Command Reference](Commands)
+- [自动执行脚本 / Auto-run Scripts](Auto-Scripts)
 
-## 🧱 第二章 基础数据结构 Basic Data Types
-- [2.1 整数和长整数 Integers and Longs](2.1-Integers-and-Longs)
-- [2.2 小数 Decimals/Floats](2.2-Decimals)
-- [2.3 字符串 Strings](2.3-Strings)
+## 语言基础 / Language Basics
+- [词法结构 / Lexical Structure](Lexical-Structure)
+- [变量与类型 / Variables & Types](Variables-and-Types)
+- [运算符 / Operators](Operators)
+- [字符串与字符 / Strings & Chars](Strings-and-Chars)
 
-## 🔄 第三章 控制流和用户函数 Control Flow & Functions
-- [3.1 if-else Conditional Statements](3.1-if-else)
-- [3.2 for Loops](3.2-for-Loops)
-- [3.3 while Loops](3.3-while-Loops)
-- [3.4 do-while Loops](3.4-do-while-Loops)
-- [3.5 数学库 Math Library](3.5-Math-Library)
-- [3.6 用户函数 User Defined Functions](3.6-User-Functions)
+## 控制流 / Control Flow
+- [if / else](If-Else)
+- [for 循环 / for Loop](For-Loop)
+- [while 与 do-while / while & do-while](While-and-Do-While)
+- [break / continue / return](Break-Continue-Return)
 
-## 🏗️ 第四章 高级数据结构 Advanced Data Structures
-- [4.1 栈及其函数 Stack](4.1-Stack)
-- [4.2 队列及其函数 Queue](4.2-Queue)
-- [4.3 map及其函数 Map](4.3-Map)
-- [4.4 vector及其函数 Vector](4.4-Vector)
-- [4.5 set及其函数 Set](4.5-Set)
-- [4.6 用户结构体 User Structs](4.6-User-Structs)
+## 函数 / Functions
+- [定义函数 / Defining Functions](Defining-Functions)
+- [函数重载 / Function Overloading](Function-Overloading)
+- [Lambda 表达式 / Lambda Expressions](Lambda)
+- [函数式接口 / Functional Interfaces](Functional-Interfaces)
 
-## 🌐 第五章 获取外部数据 External Data
-- [5.1 main函数的传参 Main Arguments](5.1-Main-Arguments)
-- [5.2 文件操作 File Operations](5.2-File-Operations)
+## 数据结构 / Data Structures
+- [数组 / Arrays](Arrays)
+- [List / Set / Map](List-Set-Map)
+- [Stack / Queue](Stack-Queue)
+- [JSON 序列化 / JSON](JSON)
 
-## 🟢 第六章 走向Bukkit Bukkit Integration
-- [6.1 了解适配层架构 Adapter Architecture](6.1-Adapter-Architecture)
-- [6.2 常用监听事件表 Common Events List](6.2-Common-Events)
-- [6.3 常用实体透传函数表 Entity Passthrough Functions](6.3-Entity-Passthrough)
-- [6.4 事件监听函数表 Event Listener Functions](6.4-Event-Listeners)
+## 自定义类型 / Custom Types
+- [struct 结构体 / Structs](Structs)
+- [结构体方法绑定 / Struct Method Binding](Struct-Method-Binding)
+- [enum 用户枚举 / User Enums](Enums)
+- [Java 互操作 / Java Interop](Java-Interop)
 
-## 🎯 第七章 基础实体操作：占位符 Basic Entity Ops: Placeholders
-- [7.1 使用占位符获取玩家信息 Player Info Placeholders](7.1-Player-Placeholders)
-- [7.2 使用占位符获取世界和服务器信息 World & Server Placeholders](7.2-World-Server-Placeholders)
+## Minecraft 集成 / Minecraft Integration
+- [选择器总览 / Selectors Overview](Selectors-Overview)
+- [选择器过滤器 / Selector Filters](Selector-Filters)
+- [EntityRef 引用 / EntityRef](EntityRef)
+- [占位符总览 / Placeholders Overview](Placeholders-Overview)
+- [$player$](Placeholder-player)
+- [$world$](Placeholder-world)
+- [$server$](Placeholder-server)
+- [$boss$](Placeholder-boss)
+- [PlaceholderAPI 桥接 / PAPI Bridge](PAPI-Bridge)
 
-## 👂 第八章 事件监听器 Event Listeners
-- [8.1 注册事件监听器 Registering Listeners](8.1-Register-Listeners)
-- [8.2 伪服务端命令 Pseudo-Server Commands](8.2-Pseudo-Commands)
+## 事件与调度 / Events & Scheduling
+- [@EventHandler](EventHandler)
+- [事件类型解析 / Event Type Resolution](Event-Types)
+- [EventWrapper](EventWrapper)
+- [@BukkitRunnable](BukkitRunnable)
+- [start / stop](Start-Stop)
 
-## ⚡ 第九章 异步任务和线程安全 Async & Thread Safety
-- [9.1 注册异步任务 Register Async Tasks](9.1-Async-Tasks)
-- [9.2 线程安全 Thread Safety](9.2-Thread-Safety)
+## GUI 系统 / GUI System
+- [创建 GUI / Creating a GUI](Creating-GUI)
+- [GUISlot 槽位 / GUISlot](GUISlot)
+- [点击回调 / Click Callbacks](Click-Callbacks)
+- [onClose 回调 / onClose Callback](onClose)
+- [GUI 刷新 / GUI Refresh](GUI-Refresh)
 
-## 🚀 第十章 高级实体操作：结构体 Advanced Entity Ops: Structs
-- [10.1 Entity 结构体初步 Entity Struct Intro](10.1-Entity-Struct-Intro)
-- [10.2 player 结构体初步 Player Struct Intro](10.2-Player-Struct-Intro)
-- [10.3 透传方法的使用 Using Passthrough Methods](10.3-Passthrough-Methods)
+## 内置函数参考 / Built-ins Reference
+- [数学函数 / Math Built-ins](Math-Builtins)
+- [高精度计算 / BigDecimal Built-ins](BigDecimal-Builtins)
+- [字符串函数 / String Built-ins](String-Builtins)
+- [集合函数 / Collection Built-ins](Collection-Builtins)
+- [文件 I/O / File I/O](File-IO)
+- [命令与 sleep / Commands & sleep](Commands-and-Sleep)
 
-## 🛠️ 附加 API Additional API Reference
-- [0.1 获取实例 Getting Instances](0.1-Getting-Instances)
-- [0.2 注册自定义占位符 Register Custom Placeholders](0.2-Custom-Placeholders)
-- [0.3 探索更多…… Explore More](0.3-Explore-More)
+## 进阶 / Advanced
+- [反射与类解析 / Reflection & Class Resolution](Reflection)
+- [枚举解析机制 / Enum Resolution](Enum-Resolution)
+- [作用域与闭包 / Scopes & Closures](Scopes-and-Closures)
+- [调试技巧 / Debugging](Debugging)
+- [常见陷阱 / Pitfalls](Pitfalls)
+
+## 扩展 API / Extension API
+- [HimDSLAPI](HimDSLAPI)
+- [自定义占位符 / Custom Placeholders](Custom-Placeholders)
+- [嵌入式调用 / Embedding](Embedding)
+
+## 示例脚本 / Example Scripts
+- [递归示例 / Recursion Examples](Ex-Recursion)
+- [循环示例 / Loop Examples](Ex-Loops)
+- [GUI 商店 / GUI Shop](Ex-GUI-Shop)
+- [登录奖励 / Join Reward](Ex-Join-Reward)
+- [定时广播 / Timer Broadcast](Ex-Timer-Broadcast)
+- [状态机 / State Machine](Ex-State-Machine)
+- [综合小游戏 / Mini Game](Ex-Mini-Game)
