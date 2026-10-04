@@ -41,7 +41,6 @@
 - [选择器总览 / Selectors Overview](Selectors-Overview)
 - [选择器过滤器 / Selector Filters](Selector-Filters)
 - [EntityRef 引用 / EntityRef](EntityRef)
-- [占位符总览 / Placeholders Overview](Placeholders-Overview)
 - [占位符参考 / Placeholders Reference](Placeholders)
 - [PlaceholderAPI 桥接 / PAPI Bridge](PAPI-Bridge)
 
