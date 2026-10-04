@@ -42,10 +42,7 @@
 - [选择器过滤器 / Selector Filters](Selector-Filters)
 - [EntityRef 引用 / EntityRef](EntityRef)
 - [占位符总览 / Placeholders Overview](Placeholders-Overview)
-- [$player$](Placeholder-player)
-- [$world$](Placeholder-world)
-- [$server$](Placeholder-server)
-- [$boss$](Placeholder-boss)
+- [占位符参考 / Placeholders Reference](Placeholders)
 - [PlaceholderAPI 桥接 / PAPI Bridge](PAPI-Bridge)
 
 ## 事件与调度 / Events & Scheduling
