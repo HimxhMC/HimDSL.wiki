@@ -81,3 +81,6 @@
 ## 你真的需要 API 吗？/ Do you really need the API?
 - [你真的需要API吗/Do you really need API](Use-API-wisely)
 - [更多可能 / More options](more-options)
+- [更多语句 / More feathers: switch-case-default and try-catch-finally](switch-and-try)
+- [安全模型 / Security Model](Security-Model)
+- [DFS and BFS](dfs-bfs)
