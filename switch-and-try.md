@@ -44,16 +44,6 @@ The catch block runs when an exception is caught.
 finally 块无论是否出错都会执行。
 The finally block always runs regardless of errors.
 
-```himdsl
-try {
-    int x = 10;
-    int y = 0;
-    var r = x / y;
-} catch (e) {
-    @s.sendMessage("出错了: " + e.message);
-}
-```
-
 ### 2.3 catch 的两种写法
 ### 2.3 Two Forms of catch
 
@@ -65,19 +55,6 @@ Form 2: catch (ExceptionType e) — catches only the specified type.
 
 类型匹配遵循 Java 规则，父类能捕获子类。
 Type matching follows Java rules: a parent type catches its subclasses.
-
-```himdsl
-try {
-    player p = @s;
-    p.teleport(0, 100, 0);
-} catch (NullPointerException npe) {
-    @s.sendMessage("玩家为空");
-} catch (IllegalArgumentException iae) {
-    @s.sendMessage("参数非法: " + iae.message);
-} catch (Exception e) {
-    @s.sendMessage("未知错误: " + e.message);
-}
-```
 
 ### 2.4 异常对象暴露的字段
 ### 2.4 Fields Exposed by the Exception Object
@@ -110,10 +87,10 @@ Even if try returns, finally still executes first.
 void readConfig() {
     int fh = 0;
     try {
-        fh = fopen("config.json", "r");
+        fh = fopen("wwwwwwwwwconfig.json", "r");
         var content = fread(fh);
     } catch (e) {
-        @s.sendMessage("读取失败: " + e.message);
+        ply.sendMessage("读取失败: " + e.message);
     } finally {
         if (fh > 0) {
             fclose(fh);
@@ -234,7 +211,7 @@ case holds a specific match value; default is the fallback branch.
 
 ```himdsl
 void handleItem(string type) {
-    player p = @s;
+    player p = @p;
     switch (type) {
         case "apple":
             p.sendMessage("你拿到了苹果");
@@ -274,7 +251,7 @@ void combo(int code) {
             bonus = 100;
             break;
     }
-    @s.sendMessage("奖励: " + bonus);
+    Bukkit.getServer().getLogger().info("奖励: " + bonus);
 }
 ```
 
@@ -295,25 +272,6 @@ Strings: compares text content directly.
 
 枚举：可以和枚举常量匹配，也可以和字符串比较。
 Enums: can match enum constants, or compare with strings.
-
-### 4.5 在 case 中使用枚举
-### 4.5 Using Enums in case
-
-```himdsl
-enum Rarity { COMMON, RARE, EPIC, LEGENDARY }
-
-void describe() {
-    Rarity r = Rarity.EPIC;
-    switch (r) {
-        case Rarity.COMMON:
-            @s.sendMessage("§7普通");
-            break;
-        case Rarity.EPIC:
-            @s.sendMessage("§5史诗");
-            break;
-    }
-}
-```
 
 ---
 
@@ -371,7 +329,7 @@ for (int i = 0; i < 10; i = i + 1) {
         case 5:
             continue;   // 跳到 for 的下一轮
         default:
-            @s.sendMessage("i = " + i);
+            ply.sendMessage("i = " + i);
     }
 }
 ```
@@ -414,10 +372,10 @@ void nested(int a, int b) {
         case 1:
             switch (b) {
                 case 10:
-                    @s.sendMessage("内部命中");
+                    ply.sendMessage("内部命中");
                     break;   // 只跳出内层
             }
-            @s.sendMessage("继续外层");
+            ply.sendMessage("继续外层");
             break;           // 跳出外层
     }
 }
@@ -425,120 +383,6 @@ void nested(int a, int b) {
 
 内层 break 不会穿透到外层。
 The inner break does not leak to the outer switch.
-
-### 6.3 循环中的 break 与 continue
-### 6.3 break and continue in Loops
-
-```himdsl
-player all = @a;
-for (int i = 0; i < all.size(); i = i + 1) {
-    player p = all[i];
-    if ($player(p, hp)$ <= 0.0) {
-        continue;   // 跳过死亡的玩家
-    }
-    if (p.name == "Admin") {
-        break;      // 遇到管理员就停
-    }
-    p.sendMessage("你好");
-}
-```
-
----
-
-## 七、组合使用示例
-## 7. Combined Usage Examples
-
-### 7.1 玩家加入事件处理
-### 7.1 Handling Player Join
-
-```himdsl
-@EventHandler
-void onJoin(event PlayerJoinEvent) {
-    player p = @s;
-    string world = p.world;
-
-    try {
-        switch (world) {
-            case "world":
-                p.sendMessage("§a欢迎来到主城");
-                break;
-            case "nether":
-                p.sendMessage("§c小心岩浆");
-                break;
-            default:
-                p.sendMessage("§7未知世界: " + world);
-        }
-    } catch (e) {
-        fwritelines("logs/join-error.log", e.message);
-    } finally {
-        p.sendMessage("§7[登录已记录]");
-    }
-}
-```
-
-### 7.2 命令派发
-### 7.2 Command Dispatch
-
-```himdsl
-void main(string cmd) {
-    player p = @s;
-    for (int i = 0; i < 3; i = i + 1) {
-        try {
-            switch (cmd) {
-                case "heal":
-                    p.setHealth(20.0);
-                    break;
-                case "feed":
-                    p.setFoodLevel(20);
-                    break;
-                case "skip":
-                    continue;
-                default:
-                    p.sendMessage("未知命令: " + cmd);
-                    break;
-            }
-        } catch (IllegalArgumentException e) {
-            p.sendMessage("参数错误: " + e.message);
-            break;
-        } finally {
-            sleep(100);
-        }
-    }
-}
-```
-
-### 7.3 迷宫生成片段
-### 7.3 Maze Generation Snippet
-
-```himdsl
-struct Pos {
-    int x;
-    int y;
-}
-
-char grid[41][21];
-bool visited[41][21];
-Pos stack[1024];
-int top = 0;
-
-void push(Pos p) {
-    stack[top] = p;
-    top = top + 1;
-}
-
-Pos pop() {
-    top = top - 1;
-    return stack[top];
-}
-
-void carve(int x, int y) {
-    grid[x][y] = '.';
-    visited[x][y] = true;
-}
-```
-
-注意 rand 的用法：`rand() % n` 永远是 0，必须写成 `rand(0, n - 1)`。
-Note the use of rand: `rand() % n` is always 0; write `rand(0, n - 1)` instead.
 
 ---
 
